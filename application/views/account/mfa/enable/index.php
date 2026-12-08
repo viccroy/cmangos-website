@@ -1,6 +1,6 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/account.css">
-                <script type="text/javascript" src="/public/js/qrcode.min.js"></script>
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/account.css')?>">
+                <script type="text/javascript" src="<?=website_base_path('/public/js/qrcode.min.js')?>"></script>
                 <div class="section mfa">
                     <div class="header"><?=$subtitle?></div>
                     <form method='post'>

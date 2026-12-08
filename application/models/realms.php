@@ -10,7 +10,7 @@
 	
     class realms_model extends model {
         public function get_realmlist() {
-            $query = 'SELECT r.id AS id, r.name AS name, r.address AS address, r.port AS port, r.icon AS type, r.population AS population, r.realmbuilds AS builds, COALESCE(u.starttime, 0) AS started, COALESCE(u.uptime, 0) AS uptime
+            $query = 'SELECT r.id AS id, r.name AS name, r.address AS address, r.port AS port, r.icon AS type, r.population AS population, r.realmbuilds AS builds, u.starttime AS started, u.uptime AS uptime
                       FROM ' . DB_REALMD . '.realmlist r
                       LEFT JOIN ' . DB_REALMD . '.uptime u ON r.id = u.realmid
                       LEFT JOIN (SELECT realmid, MAX(starttime) AS max_starttime FROM ' . DB_REALMD . '.uptime GROUP BY realmid) u2

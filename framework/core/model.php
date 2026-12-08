@@ -15,7 +15,7 @@
 			$result = $statement->fetch(PDO::FETCH_ASSOC);
 			if (!$result)
 				return array(null, null, null, null, null, null);
-			return array($result['salt'], $result['verifier'], $result['token'], explode(',', $result['tokens']), $result['locked'], $result['banned']);
+			return array($result['salt'], $result['verifier'], $result['token'], explode(',', $result['tokens'] ?? ''), $result['locked'], $result['banned']);
 		}
 		
 		public function set_user_address($username, $ip) {
@@ -45,6 +45,7 @@
 				$result3 = $statement->execute(array('type' => 0, 'expiration' => $date));
 				if (!$result3)
 					throw new Exception("Error!");
+				
 				if (database::connection()->inTransaction())
 					database::connection()->commit();
 			} catch(Exception $e) {
@@ -55,7 +56,7 @@
 
 		public function remove_invalid_uptime() {
 			$statement = database::connection()->prepare('DELETE FROM ' . DB_REALMD .'.uptime WHERE (uptime < :uptime AND starttime < :starttime) OR (uptime < :history_uptime AND starttime < :history_starttime)');
-			return $statement->execute(array('uptime' => MANGOSD_UPTIME_CLEAR, 'starttime' => time() - MANGOSD_UPTIME_CLEAR, 'history_uptime' => MANGOSD_UPTIME_HISTORY_CLEAR, 'history_starttime' => time() - MANGOSD_UPTIME_HISTORY_CLEAR));
+			return $statement->execute(array('uptime' => MANGOSD_UPTIME_CLEAR, 'starttime' => time() - 60 - MANGOSD_UPTIME_CLEAR, 'history_uptime' => MANGOSD_UPTIME_HISTORY_CLEAR, 'history_starttime' => time() - 60 - MANGOSD_UPTIME_HISTORY_CLEAR));
 		}
 
 		public function remove_stored_interface_data() {

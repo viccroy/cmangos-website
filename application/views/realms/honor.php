@@ -1,6 +1,6 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/realms.css">
-                <link rel="stylesheet" href="/public/css/_404.css">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/realms.css')?>">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/_404.css')?>">
 <? if (count($realms) > 0) { ?>
                 <div class="section">
                     <div class='header'><?=$subtitle?></div>
@@ -25,17 +25,17 @@
                                 <div class="id"><?=$index+1?></div>
                                 <div class="name">
 <? if (REALMS_ARMORY_ENABLED) { ?>
-                                    <a href="/realms/armory/<?=$realm['id'] . '-' . $player['id']?>"><?=$player['name']?></a>
+                                    <a href="<?=website_base_path('/realms/armory/' . ($realm['id'] . '-' . $player['id']))?>"><?=$player['name']?></a>
 <? } else { ?>
                                     <?=$player['name']?>
 <? } ?>
                                 </div>
                                 <div class="level"><?=$player['level']?></div>
                                 <div class="race">
-                                    <img data-tooltip="<?=$player['race_name'] . ' • ' . ($player['gender'] ? 'Female' : 'Male')?>" src="/public/img/icon/race/<?=$player['race'] . '-' . $player['gender']?>.webp"/>
+                                    <img data-tooltip="<?=$player['race_name'] . ' • ' . ($player['gender'] ? 'Female' : 'Male')?>" src="<?=website_base_path('/public/img/icon/race/' . ($player['race'] . '-' . $player['gender']) . '.webp')?>"/>
                                 </div>
                                 <div class="class">
-                                    <img data-tooltip="<?=$player['class_name']?>" src="/public/img/icon/class/<?=$player['class']?>.webp"/>
+                                    <img data-tooltip="<?=$player['class_name']?>" src="<?=website_base_path('/public/img/icon/class/' . ($player['class']) . '.webp')?>"/>
                                 </div>
                                 <div class="honor"><?=$player['honor']?></div>
                                 <div class="hkdk">

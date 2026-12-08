@@ -1,5 +1,5 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/account.css">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/account.css')?>">
                 <div class="section login">
                     <div class="header"><?=$subtitle?></div>
                     <form method='post'>
@@ -18,6 +18,13 @@
                             </div>
                             <div class="info">Between 4-16 alphanumeric characters.<br/>Allowed characters: . ! @ # $ % ^ & * _ - +</div>
                             <div class="warning"><?=$errors['password']?></div>
+                        </div>
+                        <div class="input<?=strlen($errors['captcha']) ? " error" : ""?>">
+                            <div class="element">
+                                <label for="captcha">Captcha</label>
+                                <input type='text' id="captcha" name='captcha' maxlength='6' value='<?=$values['captcha']?>' autocorrect='off' autocapitalize='off'>
+                            </div>
+                            <div class="captcha"><img src="<?=website_base_path('/account/captcha')?>" draggable="false"/></div>
                         </div>
 <? if ($errors['mfa']) { ?>
                         <div class="input<?=strlen($errors['code']) ? " error" : ""?>">

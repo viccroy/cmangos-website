@@ -1,6 +1,6 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/realms.css">
-                <link rel="stylesheet" href="/public/css/_404.css">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/realms.css')?>">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/_404.css')?>">
 <? if (count($realms) > 0) { ?>
                 <div class="section">
                     <div class='header'><?=$subtitle?></div>
@@ -21,8 +21,8 @@
                             <div class="row<?=' ' . $realm['version'][0]?>">
                                 <div class="id"><?=$index+1?></div>
                                 <div class="type<?=' ' . lcfirst($battleground['winner'])?>">
-                                    <img data-tooltip="<?=$battleground['winner']?>" alt="<?=$battleground['winner']?>" src="/public/img/icon/faction/<?=lcfirst($battleground['winner'])?>.webp"/>
-                                    <a href="/realms/battlegrounds/<?=$realm['id']?>-<?=$battleground['id']?>"><?=$battleground['type'] . ' #' . $battleground['id']?></a>
+                                    <img data-tooltip="<?=$battleground['winner']?>" alt="<?=$battleground['winner']?>" src="<?=website_base_path('/public/img/icon/faction/' . (lcfirst($battleground['winner'])) . '.webp')?>"/>
+                                    <a href="<?=website_base_path('/realms/battlegrounds/' . ($realm['id']) . '-' . ($battleground['id']))?>"><?=$battleground['type'] . ' #' . $battleground['id']?></a>
                                 </div>
                                 <div class="bracket"><?=$battleground['bracket']?></div>
                                 <div class="date"><?=date("d-m-y H:i", strtotime($battleground['date']))?></div>

@@ -24,6 +24,16 @@
         }
     }
 
+    function website_base_path($path = '') {
+        $base_path = '/' . trim(WEBSITE_BASE_PATH, '/');
+        if ($base_path === '/')
+            $base_path = '';
+
+        $path = ltrim($path, '/');
+
+        return $base_path . ($path !== '' ? '/' . $path : '/');
+    }
+
     function sanitize($value) {
         return strip_tags(filter_var(trim($value), FILTER_SANITIZE_SPECIAL_CHARS));
     }

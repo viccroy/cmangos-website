@@ -12,7 +12,26 @@
         private $routes = [];
 
         public function process() {
-            $_request = htmlspecialchars(filter_var(urldecode($_SERVER['REQUEST_URI']), FILTER_SANITIZE_URL), ENT_QUOTES, 'UTF-8');
+            $_request = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+            $base_path = '/' . trim(WEBSITE_BASE_PATH, '/');
+            if ($base_path === '/')
+                $base_path = '';
+
+            if ($base_path !== '') {
+                if ($_request === $base_path) {
+                    $_request = '/';
+                } elseif (str_starts_with($_request, $base_path . '/')) {
+                    $_request = substr($_request, strlen($base_path));
+                }
+            }
+
+            $_request = htmlspecialchars(
+                filter_var(urldecode($_request), FILTER_SANITIZE_URL),
+                ENT_QUOTES,
+                'UTF-8'
+            );
+
             $_method = $_SERVER['REQUEST_METHOD'];
 
             foreach ($this->routes as $route) {
@@ -23,7 +42,7 @@
 
                 if (preg_match($pattern, $_request, $matches)) {
                     if (!in_array(strtolower($_method), array_map('strtolower', $route['methods']))) {
-                        header('Location: ' . WEBSITE_BASE_URL . '/404');
+                        header('Location: ' . website_base_path('/404'));
                         exit();
                     }
 
@@ -42,7 +61,7 @@
                 }
             }
 
-            header('Location: ' . WEBSITE_BASE_URL . '/404');
+            header('Location: ' . website_base_path('/404'));
             exit();
         }
 

@@ -63,9 +63,9 @@
     $router->register(['GET'], '/account/validate/:token', 'account_controller@validate');
     $router->register(['GET'], '/account/logs', 'account_controller@logs');
 
-    $router->register(['GET', 'POST'], '/account/create', 'account_controller@create');
+    #$router->register(['GET', 'POST'], '/account/create', 'account_controller@create');
     $router->register(['GET', 'POST'], '/account/login', 'account_controller@login');
-    $router->register(['GET', 'POST'], '/account/recover', 'account_controller@recover');
+    #$router->register(['GET', 'POST'], '/account/recover', 'account_controller@recover');
     $router->register(['GET', 'POST'], '/account/reset/:token', 'account_controller@reset');
     $router->register(['GET', 'POST'], '/account/avatar', 'account_controller@avatar');
     $router->register(['GET', 'POST'], '/account/signature', 'account_controller@signature');
@@ -73,6 +73,7 @@
     $router->register(['GET', 'POST'], '/account/password', 'account_controller@password');
     $router->register(['GET', 'POST'], '/account/email', 'account_controller@email');
     $router->register(['GET', 'POST'], '/account/mfa', 'account_controller@mfa');
+    $router->register(['GET'], '/account/captcha', 'account_controller@captcha');
     
     $router->register(['GET'], '/404', '_404_controller@index');
 

@@ -1,5 +1,5 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/avatar.css">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/avatar.css')?>">
                 <div class="section avatar">
                     <div class="header"><?=$subtitle?></div>
                     <div class="content">
@@ -10,7 +10,7 @@
 <? foreach (AVATAR_LIST as $image) { ?>
                             <label class="option" data-tooltip="<?=ucwords(str_replace('_', ' ', $image))?>">
                                 <input type="radio" name="avatar" value="<?=$image?>"<?=$information['avatar'] === $image ? ' checked="checked"' : ''?>>
-                                <div class="avatar<?=$information['gmlevel'] > 0 ? ' admin' : ''?>" style="--image: url('/public/img/avatar/<?=$image?>.webp')"></div>
+                                <div class="avatar<?=$information['gmlevel'] > 0 ? ' admin' : ''?>" style="--image: url('<?=website_base_path('/public/img/avatar/' . $image . '.webp')?>')"></div>
                             </label>
 <? } } ?>
                             </div>

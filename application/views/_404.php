@@ -1,5 +1,5 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/_404.css">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/_404.css')?>">
                 <div class="section _404">
                     <div class="header">Something went terribly wrong!</div>
                     <div class="content">

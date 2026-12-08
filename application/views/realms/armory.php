@@ -1,22 +1,22 @@
 <? include('./application/views/header.php'); ?>
-                <link rel='stylesheet' href='/public/css/realms.css'>
-                <script type='text/javascript' src='/public/js/viewer.min.js'></script>
-                <script type='text/javascript' src='/public/js/viewer.config.js'></script>
-                <script type='text/javascript' src='/public/js/wowhead_tooltip.js'></script>
+                <link rel='stylesheet' href='<?=website_base_path('/public/css/realms.css')?>'>
+                <script type='text/javascript' src='<?=website_base_path('/public/js/viewer.min.js')?>'></script>
+                <script type='text/javascript' src='<?=website_base_path('/public/js/viewer.config.js')?>'></script>
+                <script type='text/javascript' src='<?=website_base_path('/public/js/wowhead_tooltip.js')?>'></script>
                 <div class='section armory'>
                     <div class='header'><?=$subtitle?></div>
                     <div class='content'>
                         <div class='header <?=lcfirst($character['faction'])?>'>
                             <div class='information'>
 <? if (REALMS_ARMORY_ENABLED) { ?>
-                                <a class='name <?=lcfirst($character['class_name'])?>' href='/realms/armory/<?=$realm['id'] . '-' . $character['id']?>'><?=$character['name']?></a>
+                                <a class='name <?=lcfirst($character['class_name'])?>' href="<?=website_base_path('/realms/armory/' . $realm['id'] . '-' . $character['id'])?>"><?=$character['name']?></a>
 <? } else { ?>
                                 <?=$character['name']?>
 <? } ?>
                                 <div class='level'>Level <?=$character['level']?>, <?=$character['race_name'] . ' ' . $character['class_name']?></div>
 <? if ($character['guild_id'] !== null) { ?>
                                 <div class='guild'>
-                                    <?=$character['guild_rank']?> of <a href='/realms/guilds/<?=$realm['id'] . '-' . $character['guild_id']?>'><?=$character['guild_name']?></a>
+                                    <?=$character['guild_rank']?> of <a href="<?=website_base_path('/realms/guilds/' . $realm['id'] . '-' . $character['guild_id'])?>"><?=$character['guild_name']?></a>
                                 </div>
 <? } ?>
                             </div>
@@ -39,7 +39,7 @@
                                 <div class='slot <?=$type?>'>
 <? if ($character['items'][$slot]) { ?>
                                     <a class='<?=lcfirst($character['items'][$slot]['quality_name'])?>' href='#' onClick='return false' data-wowhead='item=<?=$character['items'][$slot]['id']?>&domain=<?=$realm['version'][0]?>&rand=<?=$character['items'][$slot]['random_property']?>'>
-                                        <img src='/public/img/icon/36x36/<?=$character['items'][$slot]['icon']?>.webp'/>
+                                        <img src="<?=website_base_path('/public/img/icon/36x36/' . $character['items'][$slot]['icon'] . '.webp')?>"/>
                                     </a>
 <? } ?>
                                 </div>

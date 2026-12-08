@@ -31,5 +31,12 @@
                     controller::instance()->model = new $file();
             }
         }
+
+        public function font($file) {
+            $file = './public/font/' . $file . '.ttf';
+            if (file_exists($file))
+                return $file;
+            die('Font file missing: ' . $file);
+        }
     }
 ?>

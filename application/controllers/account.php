@@ -24,8 +24,8 @@
 			$this->data['banner'] = '/public/img/banner/default.webp';
 
 			// This is to prevent flooding the logs with PHP_NOTICE for unset variables.
-			$this->data['values'] = array_fill_keys(array('username', 'email', 'password', 'password_confirm'), '');
-			$this->data['errors'] = array_fill_keys(array('username', 'email', 'password', 'password_confirm'), false);
+			$this->data['values'] = array_fill_keys(array('username', 'email', 'password', 'password_confirm', 'captcha'), '');
+			$this->data['errors'] = array_fill_keys(array('username', 'email', 'password', 'password_confirm', 'captcha'), false);
 
 			if ($this->input->method() === 'post') {
 				$result = $this->process_create($this->input->post('username'), $this->input->post('password'), $this->input->post('password_confirm'), $this->input->post('email'));
@@ -58,11 +58,11 @@
 			$this->data['banner'] = '/public/img/banner/default.webp';
 
 			// This is to prevent flooding the logs with PHP_NOTICE for unset variables.
-			$this->data['values'] = array_fill_keys(array('username', 'password', 'code'), '');
-			$this->data['errors'] = array_fill_keys(array('username', 'password', 'code', 'mfa'), false);
+			$this->data['values'] = array_fill_keys(array('username', 'password', 'code', 'captcha'), '');
+			$this->data['errors'] = array_fill_keys(array('username', 'password', 'code', 'captcha', 'mfa'), false);
 
 			if ($this->input->method() === 'post') {
-				$result = $this->process_login($this->input->post('username'), $this->input->post('password'), $this->input->post('code'));
+				$result = $this->process_login($this->input->post('username'), $this->input->post('password'), $this->input->post('captcha'), $this->input->post('code'));
 				if ($result) {
 					list($id, $username, $ip) = $this->model->get_jtw_data($this->input->post('username'));
 
@@ -74,6 +74,7 @@
 					$this->redirect('/account/manage');
 				} else {
 					$this->data['values'] = array_replace_recursive($this->data['values'], $this->input->post());
+					$this->data['values']['captcha'] = '';
 					$this->load->view('account/login', $this->data);
 				}
 			} else {
@@ -418,6 +419,136 @@
 			}
 		}
 
+		public function captcha($parameters) {
+			$code = substr(str_shuffle('ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), 0, 6);
+
+			$width = 185;
+			$height = 45;
+
+			$img = imagecreatetruecolor($width, $height);
+
+			imagealphablending($img, true);
+			imagesavealpha($img, false);
+
+			$bgColor = imagecolorallocate($img, 255, 255, 255);
+			imagefilledrectangle($img, 0, 0, $width, $height, $bgColor);
+
+			function warmWashedColor($img) {
+				$palette = [
+					[255, 200, 120],
+					[255, 180, 120],
+					[255, 170, 140],
+					[240, 190, 120],
+					[230, 180, 140]
+				];
+
+				$c = $palette[array_rand($palette)];
+
+				$r = (int)(($c[0] + 255) / 2);
+				$g = (int)(($c[1] + 255) / 2);
+				$b = (int)(($c[2] + 255) / 2);
+
+				return imagecolorallocate($img, $r, $g, $b);
+			}
+
+			function redWashedColor($img) {
+				$palette = [
+					[255, 140, 140],
+					[255, 160, 160],
+					[240, 130, 130],
+					[255, 180, 180],
+					[220, 120, 120],
+				];
+
+				$c = $palette[array_rand($palette)];
+
+				$r = (int)(($c[0] + 255) / 2);
+				$g = (int)(($c[1] + 255) / 2);
+				$b = (int)(($c[2] + 255) / 2);
+
+				return imagecolorallocate($img, $r, $g, $b);
+			}
+
+			/* Grid */
+			for ($i = -$height; $i < $width; $i += 12) {
+				$col = warmWashedColor($img);
+
+				imageline($img, $i, 0, $i + $height, $height, $col);
+				imageline($img, $i, $height, $i + $height, 0, $col);
+			}
+
+			/* Noise */
+			for ($i = 0; $i < 1000; $i++) {
+				$col = warmWashedColor($img);
+				imagesetpixel($img, rand(0, $width - 1), rand(0, $height - 1), $col);
+			}
+
+			/* Arcs */
+			for ($i = 0; $i < 10; $i++) {
+				$col = warmWashedColor($img);
+
+				imagearc(
+					$img,
+					rand(0, $width),
+					rand(0, $height),
+					rand(20, (int)($width / 2)),
+					rand(10, (int)($height * 2)),
+					rand(0, 360),
+					rand(0, 360),
+					$col
+				);
+			}
+
+			/* Font */
+			$font = $this->load->font('tekton');
+
+			$len = strlen($code);
+
+			$padding = (int)($width * 0.08);
+			$usableWidth = $width - (2 * $padding);
+			$step = $usableWidth / $len;
+
+			$baseY = (int)($height * 0.7);
+
+			for ($i = 0; $i < $len; $i++) {
+
+				$angle = rand(-45, 45);
+
+				$x = $padding + ($i * $step) + rand(-2, 2);
+				$y = $baseY + rand(-3, 3);
+
+				$fontSize = max(10, min(24, (int)($height * 0.6)));
+
+				$textColor = redWashedColor($img);
+
+				$boldPasses = rand(1, 5);
+
+				for ($b = 0; $b < $boldPasses; $b++) {
+
+					$ox = rand(0, 1);
+					$oy = rand(0, 1);
+
+					imagettftext(
+						$img,
+						$fontSize,
+						$angle,
+						(int)($x + $ox),
+						(int)($y + $oy),
+						$textColor,
+						$font,
+						$code[$i]
+					);
+				}
+			}
+
+			header('Content-Type: image/png');
+			header('Cache-Control: no-store, no-cache, must-revalidate');
+			header('Content-Disposition: inline; filename="captcha.webp"');
+
+			imagepng($img);
+			imagedestroy($img);
+		}
+
 		private function process_validate($token) {
 			list($id, $username, $type, $token, $expiration, $flags) = $this->model->get_validation($token);
 			if (!isset($id) || !isset($username) || !isset($type))
@@ -655,7 +786,13 @@
 			return 0;
 		}
 
-		private function process_login($username, $password, $code = null) {
+		private function process_login($username, $password, $captcha, $code = null) {
+			if (!$captcha || strlen($captcha = trim($captcha)) == 0) {
+				$this->add_error('captcha', 'Captcha not entered.');
+			} else if (!preg_match('/^[a-zA-Z0-9]{6}$/', $captcha)) {
+				$this->add_error('captcha', 'Captcha is invalid.');
+			}
+
 			if (!$username || strlen($username = trim($username)) == 0) {
 				$this->add_error('username', 'Username not entered.');
 			} else if (!preg_match('/^[a-zA-Z0-9_.]{4,16}$/', $username)) {

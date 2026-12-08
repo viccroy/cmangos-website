@@ -38,6 +38,13 @@
                 $this->data['errors'] = array_merge($this->data['errors'], array($field => $error));
             else $this->data['errors'] = array($field => $error);
         }
+
+        public function remove_error($field) {
+            if (is_array($this->data['errors']) && array_key_exists($field, $this->data['errors'])) {
+                unset($this->data['errors'][$field]);
+            }
+        }
+
         public function get_errors() {
             if (isset($this->data['errors']))
                 return $this->data['errors'];
@@ -49,7 +56,7 @@
         }
 
         public function redirect($path) {
-            header('Location: ' . $path);
+            header('Location: ' . website_base_path($path));
             exit();
         }
 
@@ -199,15 +206,19 @@
         }
 
         public function get_uptime($uptime, $started, $history = false) {
+            if (!is_numeric($uptime) || (!$history && (!is_numeric($started) || (int)$started <= 0)) || (int)$uptime < 0)
+                return '?';
+        
             if (!$history)
                 $uptime = $uptime > 0 ? $uptime : time() - $started;
-            $days = floor($uptime/(24*3600));
-            $uptime -= $days*(24*3600);
-            $hours = floor($uptime/3600);
-            $uptime -= $hours*3600;
-            $minutes = floor($uptime/60);
-
-            return $days.'d '.$hours.'h '.$minutes.'m';
+        
+            $days = floor($uptime / 86400);
+            $uptime -= $days * 86400;
+            $hours = floor($uptime / 3600);
+            $uptime -= $hours * 3600;
+            $minutes = floor($uptime / 60);
+        
+            return $days . 'd ' . $hours . 'h ' . $minutes . 'm';
         }
 
         public function get_money($money) {

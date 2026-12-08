@@ -9,9 +9,12 @@
 	**/
 
 	define('WEBSITE_TITLE', 'cMaNGOS');
+	// The domain of the website. Not the FQDN, just the domain, without "www" or "." preceding it.
 	define('WEBSITE_DOMAIN', '127.0.0.1');
+	// Whether or not the website is published with SSL/TLS certificates.
 	define('WEBSITE_HTTPS', false);
-	define('WEBSITE_BASE_URL', sprintf('http%s://%s', WEBSITE_HTTPS ? 's' : '', WEBSITE_DOMAIN));
+	define('WEBSITE_BASE_PATH', '/');
+	define('WEBSITE_BASE_URL', sprintf('http%s://%s', WEBSITE_HTTPS ? 's' : '', WEBSITE_DOMAIN, WEBSITE_BASE_PATH));
 	define('WEBSITE_TIMEZONE', 'Europe/Bucharest');
 
 	// This is where you configure your landing page.
@@ -23,6 +26,7 @@
 	define('NEWS_SPOTLIGHT_AVATAR', true);
 	define('NEWS_ARCHIVE_AFTER_DAYS', 28);
 	define('ACCOUNT_ACCESS_LOGS_DAYS', 7);
+	define('ACCOUNT_ACCESS_LOGS_SHOW_ATTEMPTS', false);
 	define('REALMS_BATTLEGROUNDS_DAYS', 7);
 	define('REALMS_BATTLEGROUNDS_LIMIT', 50);
 	define('REALMS_HONOR_LIMIT', 50);
@@ -58,7 +62,7 @@
 	define('MANGOSD_SHOW_UPTIME_HISTORY', true);
 
 	// Database credentials
-	define('DB_HOST', '127.0.0.1');
+    define('DB_HOST', '127.0.0.1');
 	define('DB_PORT', '3306');
 	define('DB_USERNAME', 'root');
 	define('DB_PASSWORD', 'root');
@@ -90,9 +94,9 @@
 		),
 	));
 	
-	define('COOKIE_PATH', '/');
+	define('COOKIE_PATH', WEBSITE_BASE_PATH);
 	define('COOKIE_NAME', 'CREDENTIALS');
-	define('COOKIE_TIMEOUT', 60*60*24*7);
+	define('COOKIE_TIMEOUT', 60*60*24*28);
 	define('COOKIE_ENCRYPTION', true);
 	define('COOKIE_ENCRYPTION_KEY', ''); // CONFIGURE THIS BEFORE YOU PUBLISH YOUR WEBSITE. CHANGING IT AFTER LOGS EVERY PLAYER OUT OF THEIR ACCOUNT.
 	define('COOKIE_SIGNING_KEY', ''); // CONFIGURE THIS BEFORE YOU PUBLISH YOUR WEBSITE. CHANGING IT AFTER LOGS EVERY PLAYER OUT OF THEIR ACCOUNT.
@@ -106,7 +110,7 @@
 	define('OTP_TOKEN_TIMESTEP', '30');
 	define('OTP_TOKEN_CEILING', '1000000');
 
-	// THIS IS THE CONFIGURATION FOR THE 3RD PARTY SMTP RELAY (USUALLY ISSUED BY YOUR DOMAIN NAME REGISTRAR)
+	// THIS IS THE CONFIGURATION FOR THE 3RD PARTY SMTP RELAY (USUALLY ISSUED BY THE ISSUER OF YOUR DOMAIN)
 	define('SMTP_HOST', '');
 	define('SMTP_PORT', 587);
 	define('SMTP_USERNAME', '');

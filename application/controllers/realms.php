@@ -207,8 +207,11 @@
 
             $realms = $this->model->get_realmlist();
             $realm = array_values(array_filter($realms, function ($realm) use ($parameters) {
-                return $realm['id'] === $parameters['realm_id'];
+                return $realm['id'] == $parameters['realm_id'];
             }))[0];
+
+            if (!$realm)
+                $this->redirect('/realms/guilds');
 
             $realm['version'] = $this->get_version($realm['builds']);
             $keep = array('id', 'name', 'version');
@@ -270,8 +273,11 @@
 
             $realms = $this->model->get_realmlist();
             $realm = array_values(array_filter($realms, function ($realm) use ($parameters) {
-                return $realm['id'] === $parameters['realm_id'];
+                return $realm['id'] == $parameters['realm_id'];
             }))[0];
+
+            if (!$realm)
+                $this->redirect('/realms/battlegrounds');
 
             $realm['version'] = $this->get_version($realm['builds']);
             $keep = array('id', 'name', 'version');
@@ -313,8 +319,11 @@
 
             $realms = $this->model->get_realmlist();
             $realm = array_values(array_filter($realms, function ($realm) use ($parameters) {
-                return $realm['id'] === $parameters['realm_id'];
+                return $realm['id'] == $parameters['realm_id'];
             }))[0];
+
+            if (!$realm)
+                $this->redirect('/404');
 
             $realm['version'] = $this->get_version($realm['builds']);
             $keep = array('id', 'name', 'version');
@@ -349,7 +358,7 @@
                 $filtered = array_values(array_filter($items, function ($item) use ($key) {
                     return $item['slot'] == $key;
                 }));
-                $this->data['character']['items'][$key] = !empty($filtered) ? $filtered[0] : null;
+                $this->data['character']['items'][$key] = !empty($filtered) ? $filtered[0] : array();
             }
 
             $this->data['character']['sheath'] = array(
@@ -359,7 +368,7 @@
 
             $this->data['character']['models'] = '';
             foreach ($this->data['character']['items'] as $slot => $item) {
-                if (!in_array($slot, $this->get_hidden_slots()) && $item['display_id'] && $item['id'] != '5976') {
+                if (!in_array($slot, $this->get_hidden_slots()) && $item && $item['display_id'] && $item['id'] != '5976') {
                     $this->data['character']['models'] .= (strlen($this->data['character']['models']) > 0 ? ', ' : '') . '[' . $item['displayslot'] . ', ' . $item['display_id'] . ']';
                 }
             }
@@ -370,12 +379,12 @@
 
         private function get_realm_type($type) {
             $types = array(
-                '0' => '<img src=\'/public/img/icon/pve.webp\' data-tooltip=\'Player vs. Environment\'/>PvE',
-                '1' => '<img src=\'/public/img/icon/pvp.webp\' data-tooltip=\'Player vs. Player\'/>PvP',
-                '4' => '<img src=\'/public/img/icon/pve.webp\' data-tooltip=\'Player vs. Environment\'/>PvE',
-                '6' => '<img src=\'/public/img/icon/rp.webp\' data-tooltip=\'Role-Play\'/>RP',
-                '8' => '<img src=\'/public/img/icon/pvp.webp\' data-tooltip=\'Role-Play - Player vs. Player\'/>RP-PvP',
-                '16' => '<img src=\'/public/img/icon/pvp.webp\' data-tooltip=\'Free For All - Player vs. Player\'/>FFA-PvP'
+                '0' => '<img src=\'' . website_base_path('/public/img/icon/pve.webp') . '\' data-tooltip=\'Player vs. Environment\'/>PvE',
+                '1' => '<img src=\'' . website_base_path('/public/img/icon/pvp.webp') . '\' data-tooltip=\'Player vs. Player\'/>PvP',
+                '4' => '<img src=\'' . website_base_path('/public/img/icon/pve.webp') . '\' data-tooltip=\'Player vs. Environment\'/>PvE',
+                '6' => '<img src=\'' . website_base_path('/public/img/icon/rp.webp') . '\' data-tooltip=\'Role-Play\'/>RP',
+                '8' => '<img src=\'' . website_base_path('/public/img/icon/pvp.webp') . '\' data-tooltip=\'Role-Play - Player vs. Player\'/>RP-PvP',
+                '16' => '<img src=\'' . website_base_path('/public/img/icon/pvp.webp') . '\' data-tooltip=\'Free For All - Player vs. Player\'/>FFA-PvP'
             );
             return isset($types[$type]) ? $types[$type] : 'Unknown';
         }

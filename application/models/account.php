@@ -43,7 +43,7 @@
 		}
 
 		public function get_user_access_logs($username, $days) {
-			$statement = database::connection()->prepare('SELECT r2.ip AS ip, r2.loginTime AS time, r2.loginSource AS SOURCE, COALESCE(r3.name, CASE WHEN r2.loginSource IS NULL THEN \'Browser\' WHEN r2.loginSource = 0 THEN \'Login\' END) AS source, COALESCE(r3.realmbuilds, CASE WHEN r2.loginSource = 0 THEN \'0\' END) AS builds FROM ' . DB_REALMD . '.account r, ' . DB_REALMD . '.account_logons r2 LEFT JOIN ' . DB_REALMD . '.realmlist r3 ON r2.loginSource = r3.id WHERE r.id = r2.accountId AND r.username = :username AND r2.loginTime > :time ORDER BY r2.loginTime DESC, source ASC');
+			$statement = database::connection()->prepare('SELECT r2.ip AS ip, r2.loginTime AS time, COALESCE(r3.name, CASE WHEN r2.loginSource IS NULL THEN \'Browser\' WHEN r2.loginSource = 0 THEN \'Login\' END) AS source, COALESCE(r3.realmbuilds, CASE WHEN r2.loginSource = 0 THEN \'0\' END) AS builds FROM ' . DB_REALMD . '.account r, ' . DB_REALMD . '.account_logons r2 LEFT JOIN ' . DB_REALMD . '.realmlist r3 ON r2.loginSource = r3.id WHERE ' . (ACCOUNT_ACCESS_LOGS_SHOW_ATTEMPTS ? '' : '(r2.loginSource != 0 OR r2.loginSource IS NULL) AND ') . 'r.id = r2.accountId AND r.username = :username AND r2.loginTime > :time ORDER BY r2.loginTime DESC, source ASC');
 			$statement->execute(array('username' => $username, 'time' => date("Y-m-d H:i:s", time()-60*60*24*$days)));
 			$result = $statement->fetchAll(PDO::FETCH_ASSOC);
 			if (!$result)
@@ -141,7 +141,7 @@
 			$result = $statement->fetch(PDO::FETCH_ASSOC);
 			if (!$result)
 				return array(null, null);
-			return array($result['token'], explode(',', $result['tokens']));
+			return array($result['token'], explode(',', $result['tokens'] ?? ''));
 		}
 
 		public function add_mfa($username, $token, $tokens) {
@@ -161,7 +161,7 @@
 			$result = $statement->fetch(PDO::FETCH_ASSOC);
 			if (!$result)
 				return array(null, null, null, null, null);
-			return array($result['id'], $result['username'], strtotime($result['expiration']), $result['token'], explode(',', $result['tokens']));
+			return array($result['id'], $result['username'], strtotime($result['expiration']), $result['token'], explode(',', $result['tokens'] ?? ''));
 		}
 
 		public function add_recovery_token($id, $token, $expiration) {

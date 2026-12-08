@@ -1,5 +1,5 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/account.css">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/account.css')?>">
                 <div class="section manage">
                     <div class="header"><?=$subtitle?></div>
                     <div class="content">
@@ -22,16 +22,16 @@
                                 <div><?=$information['client']?></div>
                             </div>
                             <div class="media">
-                                <div onclick="location = '/account/avatar'" data-tooltip="Change Avatar (<?=ucwords(str_replace('_', ' ', $information['avatar']))?>)" class="avatar<?=$information['gmlevel'] > 0 ? ' admin' : ''?>" style="--image: url('/public/img/avatar/<?=$information['avatar']?>.webp')"></div>
-                                <div onclick="location = '/account/signature'" data-tooltip="Change Signature (<?=ucwords(str_replace('_', ' ', $information['signature']))?>)" class="signature" style="--image: url('/public/img/signature/<?=$information['signature']?>.webp')"></div>
+                                <div onclick="location = '<?=website_base_path('/account/avatar')?>'" data-tooltip="Change Avatar (<?=ucwords(str_replace('_', ' ', $information['avatar']))?>)" class="avatar<?=$information['gmlevel'] > 0 ? ' admin' : ''?>" style="--image: url('<?=website_base_path('/public/img/avatar/' . $information['avatar'] . '.webp')?>')"></div>
+                                <div onclick="location = '<?=website_base_path('/account/signature')?>'" data-tooltip="Change Signature (<?=ucwords(str_replace('_', ' ', $information['signature']))?>)" class="signature" style="--image: url('<?=website_base_path('/public/img/signature/' . $information['signature'] . '.webp')?>')"></div>
                             </div>
                         </div>
                         <div class="actions">
-                            <a href="/account/nickname">Change Nickname</a>
-                            <a href="/account/password">Change Password</a>
-                            <a href="/account/email">Change Email</a>
-                            <a href="/account/mfa"><?=$information['mfa'] ? 'Disable' : 'Enable'?> MFA</a>
-                            <a href="/account/logs">Access Logs</a>
+                            <a href="<?=website_base_path('/account/nickname')?>">Change Nickname</a>
+                            <a href="<?=website_base_path('/account/password')?>">Change Password</a>
+                            <a href="<?=website_base_path('/account/email')?>">Change Email</a>
+                            <a href="<?=website_base_path('/account/mfa')?>"><?=$information['mfa'] ? 'Disable' : 'Enable'?> MFA</a>
+                            <a href="<?=website_base_path('/account/logs')?>">Access Logs</a>
                         </div>
 <? if (count($realms) > 0) { ?>
 <? foreach ($realms as $realm) { ?>
@@ -54,18 +54,18 @@
                                 <div class="id"><?=$index+1?></div>
                                 <div class="name">
 <? if (REALMS_ARMORY_ENABLED) { ?>
-                                    <a href="/realms/armory/<?=$realm['id'] . '-' . $character['id']?>"><?=$character['name']?></a>
+                                    <a href="<?=website_base_path('/realms/armory/' . ($realm['id'] . '-' . $character['id']))?>"><?=$character['name']?></a>
 <? } else { ?>
                                     <?=$character['name']?>
 <? } ?>
                                 </div>
                                 <div class="level"><?=$character['level']?></div>
-                                <div class="race"><img data-tooltip="<?=$character['race_name'] . ' • ' . ($character['gender'] ? 'Female' : 'Male')?>" src="/public/img/icon/race/<?=$character['race'] . '-' . $character['gender']?>.webp"/></div>
-                                <div class="class"><img data-tooltip="<?=$character['class_name']?>" src="/public/img/icon/class/<?=$character['class']?>.webp"/></div>
+                                <div class="race"><img data-tooltip="<?=$character['race_name'] . ' • ' . ($character['gender'] ? 'Female' : 'Male')?>" src="<?=website_base_path('/public/img/icon/race/' . ($character['race'] . '-' . $character['gender']) . '.webp')?>"/></div>
+                                <div class="class"><img data-tooltip="<?=$character['class_name']?>" src="<?=website_base_path('/public/img/icon/class/' . ($character['class']) . '.webp')?>"/></div>
                                 <div class="money">
-                                    <img data-tooltip="Gold" src="/public/img/icon/currency/gold.webp"/><?=$character['money']['gold']?>
-                                    <img data-tooltip="Silver" src="/public/img/icon/currency/silver.webp"/><?=$character['money']['silver']?>
-                                    <img data-tooltip="Copper" src="/public/img/icon/currency/copper.webp"/><?=$character['money']['copper']?>
+                                    <img data-tooltip="Gold" src="<?=website_base_path('/public/img/icon/currency/gold.webp')?>"/><?=$character['money']['gold']?>
+                                    <img data-tooltip="Silver" src="<?=website_base_path('/public/img/icon/currency/silver.webp')?>"/><?=$character['money']['silver']?>
+                                    <img data-tooltip="Copper" src="<?=website_base_path('/public/img/icon/currency/copper.webp')?>"/><?=$character['money']['copper']?>
                                 </div>
                                 <div class="playtime"><?=$character['playtime']?></div>
                             </div>

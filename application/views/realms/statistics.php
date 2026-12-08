@@ -1,6 +1,6 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/realms.css">
-                <link rel="stylesheet" href="/public/css/_404.css">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/realms.css')?>">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/_404.css')?>">
 <? if (count($realms) > 0) { ?>
                 <div class="section">
                     <div class='header'><?=$subtitle?></div>
@@ -24,7 +24,7 @@
                             <div class="legend">
 <? foreach ($realm['statistics']['available_races'] as $race) { ?>
                                 <div class="race">
-                                    <img data-tooltip="<?=$realm['statistics']['races'][$race]['name']?>" src="/public/img/icon/race/<?=$race?>.webp"/>
+                                    <img data-tooltip="<?=$realm['statistics']['races'][$race]['name']?>" src="<?=website_base_path('/public/img/icon/race/' . ($race) . '.webp')?>"/>
                                 </div>
 <? } ?>
                             </div>
@@ -44,7 +44,7 @@
                             <div class="legend">
 <? foreach ($realm['statistics']['available_classes'] as $class) { ?>
                                 <div class="race">
-                                    <img data-tooltip="<?=$realm['statistics']['classes'][$class]['name']?>" src="/public/img/icon/class/<?=$class?>.webp"/>
+                                    <img data-tooltip="<?=$realm['statistics']['classes'][$class]['name']?>" src="<?=website_base_path('/public/img/icon/class/' . ($class) . '.webp')?>"/>
                                 </div>
 <? } ?>
                             </div>

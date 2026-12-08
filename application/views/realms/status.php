@@ -1,6 +1,6 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/realms.css">
-                <link rel="stylesheet" href="/public/css/_404.css">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/realms.css')?>">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/_404.css')?>">
 <? if (count($realms) > 0) { ?>
                 <div class="section">
                     <div class='header'><?=$subtitle?></div>
@@ -17,7 +17,7 @@
 <? foreach ($realms as $realm) { ?>
                             <div class="row<?=' ' . $realm['version'][0]?>">
                                 <div class="name">
-                                    <img data-tooltip="<?=$realm['version'][1]?>" alt="<?=$realm['version'][1]?>" src="/public/img/icon/version/<?=$realm['version'][0]?>.webp"/>
+                                    <img data-tooltip="<?=$realm['version'][1]?>" alt="<?=$realm['version'][1]?>" src="<?=website_base_path('/public/img/icon/version/' . ($realm['version'][0]) . '.webp')?>"/>
                                     <?=$realm['name']?>
                                 </div>
                                 <div class="type"><?=$realm['type']?></div>
@@ -44,7 +44,7 @@
 <? foreach ($realm['history'] as $history) { ?>
                             <div class="row<?=' ' . $realm['version'][0]?>">
                                 <div class="name">
-                                    <img data-tooltip="<?=$realm['version'][1]?>" alt="<?=$realm['version'][1]?>" src="/public/img/icon/version/<?=$realm['version'][0]?>.webp"/>
+                                    <img data-tooltip="<?=$realm['version'][1]?>" alt="<?=$realm['version'][1]?>" src="<?=website_base_path('/public/img/icon/version/' . ($realm['version'][0]) . '.webp')?>"/>
                                     <?=$history['name']?>
                                 </div>
                                 <div class="type"><?=$realm['type']?></div>

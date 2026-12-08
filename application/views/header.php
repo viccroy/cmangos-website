@@ -5,10 +5,12 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <link rel="stylesheet" href="/public/css/style.css">
-        <script type="text/javascript" src="/public/js/jquery-3.5.1.min.js"></script>
-        <script type="text/javascript" src="/public/js/theme.js"></script>
-        <script type="text/javascript" src="/public/js/tooltip.js"></script>
+        <link rel="icon" href="<?=website_base_path('/favicon.ico')?>">
+        <link rel="stylesheet" href="<?=website_base_path('/public/css/style.css')?>">
+        <script>window.WEBSITE_BASE_PATH = <?=json_encode(rtrim(website_base_path(''), '/'))?>;</script>
+        <script type="text/javascript" src="<?=website_base_path('/public/js/jquery-3.5.1.min.js')?>"></script>
+        <script type="text/javascript" src="<?=website_base_path('/public/js/theme.js')?>"></script>
+        <script type="text/javascript" src="<?=website_base_path('/public/js/tooltip.js')?>"></script>
     </head>
     <body>
         <div class="header"></div>
@@ -19,8 +21,8 @@
                     <div class="icon news"></div>
                     <div class="status"></div>
                     <div class="sub-menu">
-                        <a href="/news/latest" class="item">Latest</a>
-                        <a href="/news/archived" class="item">Archived</a>
+                        <a href="<?=website_base_path('/news/latest')?>" class="item">Latest</a>
+                        <a href="<?=website_base_path('/news/archived')?>" class="item">Archived</a>
                     </div>
                 </div>
                 <div class="button" id="m2">
@@ -29,12 +31,12 @@
                     <div class="status"></div>
                     <div class="sub-menu">
 <? if ($authenticated) { ?>
-                        <a href="/account/manage" class="item">Manage</a>
-                        <a id="logout" href="/account/logout" class="item">Logout</a>
+                        <a href="<?=website_base_path('/account/manage')?>" class="item">Manage</a>
+                        <a id="logout" href="<?=website_base_path('/account/logout')?>" class="item">Logout</a>
 <? } else { ?>
-                        <a href="/account/create" class="item">Create</a>
-                        <a href="/account/login" class="item">Login</a>
-                        <a href="/account/recover" class="item">Recover</a>
+                        <!-- <a href="<?=website_base_path('/account/create')?>" class="item">Create</a> -->
+                        <a href="<?=website_base_path('/account/login')?>" class="item">Login</a>
+                        <!-- <a href="<?=website_base_path('/account/recover')?>" class="item">Recover</a> -->
 <? } ?>
                     </div>
                 </div>
@@ -43,13 +45,13 @@
                     <div class="icon guide"></div>
                     <div class="status"></div>
                     <div class="sub-menu">
-                        <a href="/guide/races" class="item">Races</a>
-                        <a href="/guide/classes" class="item">Classes</a>
-                        <a href="/guide/professions" class="item">Professions</a>
-                        <a href="/guide/factions" class="item">Factions</a>
-                        <a href="/guide/locations" class="item">Locations</a>
-                        <a href="/guide/dungeons" class="item">Dungeons</a>
-                        <a href="/guide/instances" class="item">Instances</a>
+                        <a href="<?=website_base_path('/guide/races')?>" class="item">Races</a>
+                        <a href="<?=website_base_path('/guide/classes')?>" class="item">Classes</a>
+                        <a href="<?=website_base_path('/guide/professions')?>" class="item">Professions</a>
+                        <a href="<?=website_base_path('/guide/factions')?>" class="item">Factions</a>
+                        <a href="<?=website_base_path('/guide/locations')?>" class="item">Locations</a>
+                        <a href="<?=website_base_path('/guide/dungeons')?>" class="item">Dungeons</a>
+                        <a href="<?=website_base_path('/guide/instances')?>" class="item">Instances</a>
                     </div>
                 </div>
                 <div class="button" id="m4">
@@ -57,8 +59,8 @@
                     <div class="icon story"></div>
                     <div class="status"></div>
                     <div class="sub-menu">
-                        <a href="/story/history" class="item">History</a>
-                        <a href="/story/lore" class="item">Lore</a>
+                        <a href="<?=website_base_path('/story/history')?>" class="item">History</a>
+                        <a href="<?=website_base_path('/story/lore')?>" class="item">Lore</a>
                     </div>
                 </div>
                 <div class="button" id="m5">
@@ -66,16 +68,16 @@
                     <div class="icon realms"></div>
                     <div class="status"></div>
                     <div class="sub-menu">
-                        <a href="/realms/status" class="item">Status</a>
-                        <a href="/realms/players" class="item">Players</a>
-                        <a href="/realms/statistics" class="item">Statistics</a>
-                        <a href="/realms/guilds" class="item">Guilds</a>
-                        <a href="/realms/honor" class="item">Honor</a>
-                        <a href="/realms/arena" class="item">Arena</a>
-                        <a href="/realms/battlegrounds" class="item">Battlegrounds</a>
+                        <a href="<?=website_base_path('/realms/status')?>" class="item">Status</a>
+                        <a href="<?=website_base_path('/realms/players')?>" class="item">Players</a>
+                        <a href="<?=website_base_path('/realms/statistics')?>" class="item">Statistics</a>
+                        <a href="<?=website_base_path('/realms/guilds')?>" class="item">Guilds</a>
+                        <a href="<?=website_base_path('/realms/honor')?>" class="item">Honor</a>
+                        <a href="<?=website_base_path('/realms/arena')?>" class="item">Arena</a>
+                        <a href="<?=website_base_path('/realms/battlegrounds')?>" class="item">Battlegrounds</a>
                     </div>
                 </div>
             </div>
             <div class="page">
-                <div onclick="change_theme()" class="title"><?=WEBSITE_TITLE . ' • ' . $title?><?=isset($subtitle) ? ' • ' . $subtitle : ''?></div>
-                <div class="banner" style="--banner: url(<?=$banner?>);"></div>
+                <div onclick="change_theme()" class="title"><?=WEBSITE_TITLE . ' • ' . $title?></div>
+                <div class="banner" style="--banner: url(<?=website_base_path($banner)?>);"></div>

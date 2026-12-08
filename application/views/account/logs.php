@@ -1,5 +1,5 @@
 <? include('./application/views/header.php'); ?>
-                <link rel="stylesheet" href="/public/css/account.css">
+                <link rel="stylesheet" href="<?=website_base_path('/public/css/account.css')?>">
                 <div class="section logs">
                     <div class="header"><?=$subtitle?></div>
                     <div class="content">
@@ -21,7 +21,7 @@
                                     <img
                                         data-tooltip="<?=$log['version'][1]?>"
                                         alt="<?=$log['version'][1]?>"
-                                        src="/public/img/icon/version/<?=$log['version'][0]?>.webp"/>
+                                        src="<?=website_base_path('/public/img/icon/version/' . ($log['version'][0]) . '.webp')?>"/>
                                     <?=$log['source']?>
                                 </div>
                             </div>
